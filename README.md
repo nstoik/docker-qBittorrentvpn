@@ -6,10 +6,10 @@ Docker container which runs the latest headless qBittorrent client with WebUI wh
 ## Docker Features
 
 * Base: Ubuntu 26.04
-* qBittorrent: 5.2.3
-* lib_torrent: 2.0.14
+* qBittorrent: 5.3.1
+* lib_torrent: 2.0.16
 * qt 6.10
-* Vuetorrent: 2.35.0
+* Vuetorrent: 2.39.0
 * Wireguard VPN support
 * IP tables kill switch to prevent IP leaking when VPN connection fails
 * Specify name servers to add to container
@@ -136,23 +136,14 @@ id <username>
 
 # Building and Publishing the Docker Image
 
-> **Note:** `QBT_VERSION` and `LIBT_VERSION` are not independently upgradable — libtorrent
-> does not keep API/ABI stable across minor versions, and qBittorrent only supports one
-> libtorrent line per release. Bumping `LIBT_VERSION` to a new major/minor line (e.g.
-> 2.0.x → 2.1.x) before the paired `QBT_VERSION` officially supports it will fail to
-> build. As of this writing, qBittorrent 5.2.x only supports libtorrent 2.0.x; libtorrent
-> 2.1 support lands in the upcoming 5.3.x line (see
-> [qbittorrent/qBittorrent#24689](https://github.com/qbittorrent/qBittorrent/issues/24689)).
-> Check qBittorrent's release notes/issues before bumping `LIBT_VERSION` past 2.0.x.
-
 Set your desired version variables:
 
 ```bash
 UBUNTU_VERSION=26.04
-QBT_VERSION=5.2.3
-LIBT_VERSION=2.0.14
-VUET_VERSION=2.35.0
-VERSION=1.3.3
+QBT_VERSION=5.3.1
+LIBT_VERSION=2.0.16
+VUET_VERSION=2.39.0
+VERSION=1.4.0
 TAG=nstoik/qbittorrent-vpn
 ```
 
